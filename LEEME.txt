@@ -13,3 +13,17 @@ INSTALAR
 - iPhone/iPad: abre el sitio en Safari, toca Compartir y luego Añadir a pantalla de inicio.
 
 La página usa algunos recursos externos (Tailwind, Lucide, QRious y fuentes). Se guardan en caché cuando el navegador los carga; para que la primera carga y el editor/QR funcionen plenamente se requiere internet.
+SINCRONIZACIÓN AUTOMÁTICA ENTRE TELÉFONOS
+
+La sincronización requiere un proyecto gratuito de Supabase (base de datos y autenticación). El sitio consulta la historia pública cada 6 segundos y solo permite escribir a una cuenta de edición autenticada. Las contraseñas nunca se guardan en el sitio.
+
+CONFIGURACIÓN (una vez)
+1. Crea un proyecto en https://supabase.com/dashboard.
+2. En Supabase > SQL Editor, ejecuta todo el contenido de supabase-schema.sql.
+3. En Authentication > Users, crea un usuario de edición con tu correo y contraseña. Confirma el usuario desde el panel de Supabase si se solicita.
+4. En Project Settings > API, copia Project URL y la publishable/anon key (es pública). NO uses la secret key ni service_role.
+5. Abre supabase-config.js y pega la URL y la publishable/anon key en los campos vacíos. Guarda el archivo.
+6. Sube index.html, sw.js y supabase-config.js al repositorio GitHub historia-karina-pwa, reemplazando los existentes. Espera que GitHub Pages termine la publicación.
+7. En la página, toca cinco veces el corazón del pie de página, abre Estudio > Sincronizar teléfonos e inicia sesión. Pulsa Guardar y compartir cambios una vez para crear la primera versión compartida.
+
+Después, los cambios que guardes desde cualquier teléfono con sesión de edición se compartirán; los demás teléfonos verán la versión nueva automáticamente en unos segundos. No compartas tu contraseña. La publishable/anon key puede estar en el archivo público porque la seguridad de escritura la controla RLS y Supabase Auth.
