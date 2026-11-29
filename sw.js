@@ -1,4 +1,4 @@
-const CACHE_NAME = 'historia-karina-v2';
+const CACHE_NAME = 'historia-karina-v3';
 const CORE = ['./', './index.html', './manifest.webmanifest', './supabase-config.js', './icons/icon-192.svg', './icons/icon-512.svg'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
@@ -21,9 +21,8 @@ self.addEventListener('fetch', event => {
     }
     return;
   }
-  event.respondWith(caches.match(request).then(cached => cached || fetch(request).then(response => {
+  event.respondWith(fetch(request).then(response => {
     if (response.ok) caches.open(CACHE_NAME).then(cache => cache.put(request, response.clone()));
     return response;
-  }).catch(() => caches.match('./index.html'))));
+  }).catch(() => caches.match(request).then(cached => cached || caches.match('./index.html'))));
 });
-
