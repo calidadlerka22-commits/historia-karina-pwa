@@ -1,29 +1,24 @@
 HISTORIA DE AMOR PARA KARINA — paquete PWA
 
-Incluye index.html y los archivos necesarios para instalar la página como app web en Android y iPhone/iPad, con caché de archivos básicos para volver a abrirla sin conexión después de la primera visita.
+Incluye los archivos necesarios para instalar la página como app web en Android y iPhone/iPad.
 
-PUBLICAR EN NETLIFY
-1. Descomprime historia-karina-pwa.zip.
-2. En Netlify, abre el proyecto y arrastra la carpeta historia-karina-pwa (o su contenido) a Deploys / Netlify Drop.
-   Importante: index.html, manifest.webmanifest, sw.js e icons deben quedar juntos en la raíz del sitio.
-3. Abre la dirección HTTPS del sitio desde el teléfono.
+SITIO ACTUAL
+https://calidadlerka22-commits.github.io/historia-karina-pwa/
 
 INSTALAR
 - Android: abre el sitio en Chrome y usa el menú ⋮ > Instalar aplicación (o Añadir a pantalla de inicio).
 - iPhone/iPad: abre el sitio en Safari, toca Compartir y luego Añadir a pantalla de inicio.
 
-La página usa algunos recursos externos (Tailwind, Lucide, QRious y fuentes). Se guardan en caché cuando el navegador los carga; para que la primera carga y el editor/QR funcionen plenamente se requiere internet.
-SINCRONIZACIÓN AUTOMÁTICA ENTRE TELÉFONOS
+SINCRONIZACIÓN ENTRE TELÉFONOS
+La app está conectada a Supabase. La tabla karina_story y sus políticas están configuradas en el proyecto FO-CC-09-Calidad-Lerka; la app solo usa esa tabla. Todos pueden leer la historia publicada y solo una sesión autenticada puede guardar cambios. Los teléfonos conectados consultan la versión más reciente automáticamente cada 6 segundos.
 
-La sincronización requiere un proyecto gratuito de Supabase (base de datos y autenticación). El sitio consulta la historia pública cada 6 segundos y solo permite escribir a una cuenta de edición autenticada. Las contraseñas nunca se guardan en el sitio.
+PARA PUBLICAR UNA ACTUALIZACIÓN
+Mantén index.html, manifest.webmanifest, sw.js y supabase-config.js juntos en la raíz del sitio, junto con la carpeta icons. La clave publishable del archivo supabase-config.js es pública y está protegida por RLS. No publiques ninguna clave secret o service_role.
 
-CONFIGURACIÓN (una vez)
-1. Crea un proyecto en https://supabase.com/dashboard.
-2. En Supabase > SQL Editor, ejecuta todo el contenido de supabase-schema.sql.
-3. En Authentication > Users, crea un usuario de edición con tu correo y contraseña. Confirma el usuario desde el panel de Supabase si se solicita.
-4. En Project Settings > API, copia Project URL y la publishable/anon key (es pública). NO uses la secret key ni service_role.
-5. Abre supabase-config.js y pega la URL y la publishable/anon key en los campos vacíos. Guarda el archivo.
-6. Sube index.html, sw.js y supabase-config.js al repositorio GitHub historia-karina-pwa, reemplazando los existentes. Espera que GitHub Pages termine la publicación.
-7. En la página, toca cinco veces el corazón del pie de página, abre Estudio > Sincronizar teléfonos e inicia sesión. Pulsa Guardar y compartir cambios una vez para crear la primera versión compartida.
+PARA COMPARTIR CAMBIOS
+1. Abre el sitio en el teléfono y entra al Estudio de Personalización.
+2. Abre “4. Sincronizar teléfonos”.
+3. Inicia sesión con la cuenta de edición ya registrada en Supabase.
+4. Pulsa “Guardar y compartir cambios”. Los demás teléfonos verán la actualización en unos segundos.
 
-Después, los cambios que guardes desde cualquier teléfono con sesión de edición se compartirán; los demás teléfonos verán la versión nueva automáticamente en unos segundos. No compartas tu contraseña. La publishable/anon key puede estar en el archivo público porque la seguridad de escritura la controla RLS y Supabase Auth.
+No compartas la contraseña de la cuenta. Los recursos externos (Tailwind, Lucide, QRious y fuentes) necesitan internet para cargarse por primera vez.
