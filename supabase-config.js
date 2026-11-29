@@ -1,6 +1,4 @@
-// Configuración pública del proyecto Supabase. Usa SOLO la publishable/anon key.
-// Nunca coloques aquí una secret key ni service_role.
 window.KARINA_CLOUD_CONFIG = {
-  url: "",
-  anonKey: ""
+  url: "https://lquogmonxfpxgrlixcyy.supabase.co",
+  anonKey: "sb_publishable_aMKdDu9IgDk1kjKR7rgZ-A_hdRT0JNF"
 };
