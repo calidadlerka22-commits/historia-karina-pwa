@@ -1,0 +1,15 @@
+HISTORIA DE AMOR PARA KARINA — paquete PWA
+
+Incluye index.html y los archivos necesarios para instalar la página como app web en Android y iPhone/iPad, con caché de archivos básicos para volver a abrirla sin conexión después de la primera visita.
+
+PUBLICAR EN NETLIFY
+1. Descomprime historia-karina-pwa.zip.
+2. En Netlify, abre el proyecto y arrastra la carpeta historia-karina-pwa (o su contenido) a Deploys / Netlify Drop.
+   Importante: index.html, manifest.webmanifest, sw.js e icons deben quedar juntos en la raíz del sitio.
+3. Abre la dirección HTTPS del sitio desde el teléfono.
+
+INSTALAR
+- Android: abre el sitio en Chrome y usa el menú ⋮ > Instalar aplicación (o Añadir a pantalla de inicio).
+- iPhone/iPad: abre el sitio en Safari, toca Compartir y luego Añadir a pantalla de inicio.
+
+La página usa algunos recursos externos (Tailwind, Lucide, QRious y fuentes). Se guardan en caché cuando el navegador los carga; para que la primera carga y el editor/QR funcionen plenamente se requiere internet.
