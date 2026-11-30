@@ -1,6 +1,6 @@
 HISTORIA DE AMOR PARA KARINA — paquete PWA
 
-Incluye los archivos necesarios para instalar la página como app web en Android y iPhone/iPad.
+Incluye los archivos para instalar la página como app web en Android y iPhone/iPad.
 
 SITIO ACTUAL
 https://calidadlerka22-commits.github.io/historia-karina-pwa/
@@ -10,15 +10,19 @@ INSTALAR
 - iPhone/iPad: abre el sitio en Safari, toca Compartir y luego Añadir a pantalla de inicio.
 
 SINCRONIZACIÓN ENTRE TELÉFONOS
-La app está conectada a Supabase. La tabla karina_story y sus políticas están configuradas en el proyecto FO-CC-09-Calidad-Lerka; la app solo usa esa tabla. Todos pueden leer la historia publicada y solo una sesión autenticada puede guardar cambios. Los teléfonos conectados consultan la versión más reciente automáticamente cada 6 segundos.
+La app está conectada al proyecto Supabase FO-CC-09-Calidad-Lerka. La historia se actualiza entre teléfonos automáticamente cada pocos segundos. Los visitantes pueden leerla sin iniciar sesión. Para editar hay que iniciar sesión con una cuenta incluida en la tabla privada karina_editors.
 
-PARA PUBLICAR UNA ACTUALIZACIÓN
-Mantén index.html, manifest.webmanifest, sw.js y supabase-config.js juntos en la raíz del sitio, junto con la carpeta icons. La clave publishable del archivo supabase-config.js es pública y está protegida por RLS. No publiques ninguna clave secret o service_role.
+El acceso de edición está habilitado para las dos cuentas aprobadas desde Authentication > Users. Cada editora inicia sesión con sus propias credenciales; no compartan contraseñas.
 
-PARA COMPARTIR CAMBIOS
-1. Abre el sitio en el teléfono y entra al Estudio de Personalización.
-2. Abre “4. Sincronizar teléfonos”.
-3. Inicia sesión con la cuenta de edición ya registrada en Supabase.
-4. Pulsa “Guardar y compartir cambios”. Los demás teléfonos verán la actualización en unos segundos.
+PARA PUBLICAR ACTUALIZACIONES
+1. Sube los archivos de este paquete al repositorio historia-karina-pwa o a Netlify, manteniendo index.html, manifest.webmanifest, sw.js, supabase-config.js y la carpeta icons en la raíz.
+2. No publiques secret keys ni service_role. supabase-config.js solo contiene la clave publishable; el acceso está protegido por RLS.
 
-No compartas la contraseña de la cuenta. Los recursos externos (Tailwind, Lucide, QRious y fuentes) necesitan internet para cargarse por primera vez.
+PARA EDITAR Y COMPARTIR CAMBIOS
+1. Abre el sitio en el teléfono.
+2. Entra al Estudio de Personalización > “4. Sincronizar teléfonos”.
+3. Inicia sesión con la cuenta autorizada.
+4. Guarda y comparte los cambios. Los demás teléfonos verán la historia actualizada automáticamente.
+
+Para autorizar a otra persona, crea su usuario en Authentication > Users y agrega su UID a public.karina_editors. Crear el usuario por sí solo no concede permiso de edición. Los lectores no necesitan iniciar sesión.
+Los recursos externos (Tailwind, Lucide, QRious y fuentes) requieren internet para cargarse por primera vez.
