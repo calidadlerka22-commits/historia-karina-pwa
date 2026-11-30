@@ -8,6 +8,7 @@ https://calidadlerka22-commits.github.io/historia-karina-pwa/
 INSTALAR
 - Android: abre el sitio en Chrome y usa el menú ⋮ > Instalar aplicación (o Añadir a pantalla de inicio).
 - iPhone/iPad: abre el sitio en Safari, toca Compartir y luego Añadir a pantalla de inicio.
+- Si ya agregaste una versión anterior al iPhone, elimínala de la pantalla de inicio y vuelve a agregarla desde Safari para que tome el ícono PNG nuevo.
 
 SINCRONIZACIÓN ENTRE TELÉFONOS
 La app está conectada al proyecto Supabase FO-CC-09-Calidad-Lerka. La historia se actualiza entre teléfonos automáticamente cada pocos segundos. Los visitantes pueden leerla sin iniciar sesión. Para editar hay que iniciar sesión con una cuenta incluida en la tabla privada karina_editors.

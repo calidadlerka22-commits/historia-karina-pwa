@@ -8,9 +8,10 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Para Karina">
+    <meta name="mobile-web-app-capable" content="yes">
     <link rel="manifest" href="./manifest.webmanifest">
     <link rel="icon" href="./icons/icon-192.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="./icons/icon-192.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
     <title>Nuestra Historia de Amor • Para Karina ❤️</title>
     
     <!-- Tailwind CSS -->
@@ -828,7 +829,7 @@
             document.getElementById('view-letter-body').textContent = appData.letterBody;
             document.getElementById('view-letter-sign').textContent = appData.letterSign;
 
-            lucide.createIcons();
+            window.lucide?.createIcons?.();
         }
 
         function escapeHtml(str) {
@@ -846,7 +847,7 @@
             document.getElementById('lightbox-date').textContent = photo.date;
             document.getElementById('lightbox-caption').textContent = photo.caption;
             document.getElementById('photo-lightbox').classList.remove('hidden');
-            lucide.createIcons();
+            window.lucide?.createIcons?.();
         }
 
         function closeLightbox() {
@@ -905,7 +906,7 @@
             populateStudioInputs();
             document.getElementById('studio-modal').classList.remove('hidden');
             renderQrCodeCanvas();
-            lucide.createIcons();
+            window.lucide?.createIcons?.();
         }
 
         function closeStudioModal() {
@@ -995,7 +996,7 @@
                 `;
                 container.appendChild(row);
             });
-            lucide.createIcons();
+            window.lucide?.createIcons?.();
         }
 
         // Compresión de imagen vía Canvas (máx 900px ancho, JPEG 0.78)
@@ -1318,14 +1319,16 @@
         }
 
         // Arranque
-        window.addEventListener('DOMContentLoaded', async () => {
+        window.addEventListener('DOMContentLoaded', () => {
             loadInitialState();
-            await pullCloudStory(true);
             renderAllViews();
             initAmbientPetals();
             setupScrollReveal();
-            lucide.createIcons();
-            if (cloudConfigured()) cloudTimer = setInterval(() => pullCloudStory(false), 6000);
+            window.lucide?.createIcons?.();
+            if (cloudConfigured()) {
+                pullCloudStory(true);
+                cloudTimer = setInterval(() => pullCloudStory(false), 6000);
+            }
             if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
                 navigator.serviceWorker.register('./sw.js').catch(err => console.warn('No se pudo activar el modo sin conexión:', err));
             }
