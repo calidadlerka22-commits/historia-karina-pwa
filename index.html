@@ -14,22 +14,16 @@
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
     <title>Nuestra Historia de Amor • Para Karina ❤️</title>
     
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <!-- Fuentes no bloqueantes: la tipografía local del sistema es el respaldo. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Librería QRious (genera QR directamente en Canvas de alta nitidez) -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
-    
-    <!-- Iconos Lucide -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"></noscript>
 
     <script>
-        tailwind.config = {
+        window.tailwind = window.tailwind || {};
+        window.tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
@@ -51,8 +45,15 @@
             }
         }
     </script>
+    <!-- Dependencias opcionales asincrónicas para que una red móvil lenta no detenga el primer render. -->
+    <script async src="https://cdn.tailwindcss.com"></script>
+    <script async src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+    <script async src="https://unpkg.com/lucide@latest" onload="window.lucide?.createIcons?.()"></script>
 
     <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body { margin: 0; }
+        .hidden { display: none !important; }
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             background-color: #FDF8F5;

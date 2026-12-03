@@ -11,7 +11,7 @@ INSTALAR
 - Si ya agregaste una versión anterior al iPhone, elimínala de la pantalla de inicio y vuelve a agregarla desde Safari para que tome el ícono PNG nuevo.
 
 SINCRONIZACIÓN ENTRE TELÉFONOS
-La app está conectada al proyecto Supabase FO-CC-09-Calidad-Lerka. La historia se actualiza entre teléfonos automáticamente cada pocos segundos. Los visitantes pueden leerla sin iniciar sesión. Para editar hay que iniciar sesión con una cuenta incluida en la tabla privada karina_editors.
+La app está conectada al proyecto Supabase FO-CC-09-Calidad-Lerka. La página se dibuja primero y sincroniza en segundo plano; una conexión móvil lenta no debe dejarla detenida en la pantalla de inicio. La historia se actualiza entre teléfonos automáticamente cada pocos segundos. Los visitantes pueden leerla sin iniciar sesión. Para editar hay que iniciar sesión con una cuenta incluida en la tabla privada karina_editors.
 
 El acceso de edición está habilitado para las dos cuentas aprobadas desde Authentication > Users. Cada editora inicia sesión con sus propias credenciales; no compartan contraseñas.
 
