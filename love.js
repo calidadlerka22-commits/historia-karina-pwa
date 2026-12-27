@@ -40,6 +40,23 @@ function renderMedia() {
     row.style.cssText = 'display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;overflow-wrap:anywhere';
     const name = document.createElement('span');
     name.textContent = item.name;
+    if (item.kind === 'audio') {
+      const title = document.createElement('input');
+      title.type='text'; title.value=item.name; title.maxLength=120;
+      title.setAttribute('aria-label','Nombre del audio');
+      title.onchange=()=>{if(title.value.trim()){item.name=title.value.trim();item.category=category.value;name.textContent=item.name;}};
+      row.append(title);
+      const category = document.createElement('select');
+      category.setAttribute('aria-label','Tipo de audio');
+      for (const [value,label] of [['song','Canción'],['voice','Mensaje de voz']]) {
+        const option = document.createElement('option');
+        option.value=value; option.textContent=label;
+        category.append(option);
+      }
+      category.value=item.category || (/^Voz-/i.test(item.name || '')?'voice':'song');
+      category.onchange=()=>{item.category=category.value;};
+      row.append(category);
+    }
     const remove = document.createElement('button');
     remove.type = 'button';
     remove.textContent = 'Eliminar';

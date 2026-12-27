@@ -77,9 +77,9 @@ function renderRomance() {
   config.surprises.forEach(note=>{
     const card=romanceEl('article','romance-card');
     const available=!note.date || note.date <= localDateKey();
-    card.append(romanceEl('span','romance-symbol',available?'💌':'🎁'),romanceEl('h3','',note.title || 'Carta sorpresa'));
+    card.append(romanceEl('span','romance-symbol',available?'🎁':'🔒'),romanceEl('h3','',note.title || 'Regalo sorpresa'));
     if (note.date) card.append(romanceEl('p','romance-muted',available?'Disponible desde '+note.date:'Disponible el '+note.date));
-    const button=romanceEl('button','romance-button',available?'Abrir sorpresa':'Aún no disponible');
+    const button=romanceEl('button','romance-button',available?'Abrir regalo':'Aún no disponible');
     button.type='button'; button.disabled=!available;
     button.onclick=()=>showRomanceNote(note.title,note.text);
     card.append(button); surprises.append(card);

@@ -38,3 +38,7 @@ Los recursos externos (Tailwind, Lucide, QRious y fuentes) requieren internet pa
 EXPERIENCIAS ROMÁNTICAS
 En Personalizar y QR > 5. Experiencias configura la fecha del contador, las cartas sorpresa y las estrellas con dedicatorias. La línea del tiempo usa las fotos y fechas de la historia. El modo noche se guarda en cada dispositivo.
 Para compartir cambios, inicia sesión en Sincronizar teléfonos y pulsa Guardar y compartir cambios.
+
+COMPLEMENTOS
+En Fotos y Textos adjunta audio y elige Canción o Mensaje de voz junto al archivo. Las grabaciones se identifican como voz. El álbum en forma de película usa las fotos y videos de la historia.
+En 5. Experiencias se editan los regalos sorpresa y sus fechas. En 6. Complementos se añaden lugares al mapa, preguntas y la fecha del aniversario. El mapa es esquemático y permite elegir coordenadas aproximadas. El enlace de cada lugar abre OpenStreetMap.

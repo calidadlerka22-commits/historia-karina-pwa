@@ -238,7 +238,7 @@ body header { background:radial-gradient(ellipse at 15% 15%,#ffe0e9,transparent 
         </section>
         <section>
             <div class="romance-eyebrow">REGALOS PARA TI</div>
-            <h2>Cartas sorpresa</h2>
+            <h2>Regalos sorpresa</h2>
             <div id="love-surprises"></div>
         </section>
         <section>
@@ -253,6 +253,53 @@ body header { background:radial-gradient(ellipse at 15% 15%,#ffe0e9,transparent 
         <h2 id="romance-note-title"></h2>
         <p id="romance-note-text"></p>
         <button type="button" class="romance-button" onclick="closeRomanceNote()">Cerrar carta</button>
+    </dialog>
+
+    <div class="romance-section extra-section" id="extra-experiences">
+        <div class="romance-eyebrow">MÁS RECUERDOS PARA COMPARTIR</div>
+        <h2>Nuestros momentos especiales</h2>
+        <section>
+            <div class="romance-eyebrow">🎵 NUESTRA CANCIÓN</div>
+            <h2>Melodías para nosotros</h2>
+            <div id="extra-songs" class="extra-tracks"></div>
+        </section>
+        <section>
+            <div class="romance-eyebrow">🎙️ MENSAJES DE VOZ</div>
+            <h2>Voces que guardamos</h2>
+            <div id="extra-voices" class="extra-tracks"></div>
+        </section>
+        <section>
+            <div class="romance-eyebrow">🎞️ ÁLBUM DE RECUERDOS</div>
+            <h2>Nuestra película</h2>
+            <button type="button" class="romance-button" onclick="openExtraAlbum()">▶ Ver película</button>
+            <div id="extra-album" class="extra-filmstrip"></div>
+        </section>
+        <section>
+            <div class="romance-eyebrow">🗺️ MAPA DE NUESTRA HISTORIA</div>
+            <h2>Lugares especiales</h2>
+            <div id="extra-map"></div>
+            <div id="extra-places" class="extra-tracks"></div>
+        </section>
+        <section>
+            <div class="romance-eyebrow">🥰 PREGUNTAS DE PAREJA</div>
+            <h2>¿Cuánto nos conocemos?</h2>
+            <div id="extra-quiz"></div>
+        </section>
+        <section>
+            <div class="romance-eyebrow">🎂 ANIVERSARIO ESPECIAL</div>
+            <h2>Nuestra celebración</h2>
+            <div id="extra-anniversary"></div>
+        </section>
+    </div>
+    <dialog id="extra-album-dialog" class="romance-dialog extra-album-dialog">
+        <div id="extra-stage"></div>
+        <p id="extra-slide-caption"></p>
+        <div class="extra-album-controls">
+            <button type="button" class="romance-button" onclick="moveExtraSlide(-1)">Anterior</button>
+            <button type="button" class="romance-button" id="extra-play-toggle" onclick="toggleExtraPlayback()">Reproducir película</button>
+            <button type="button" class="romance-button" onclick="moveExtraSlide(1)">Siguiente</button>
+            <button type="button" class="romance-button" onclick="closeExtraAlbum()">Cerrar</button>
+        </div>
     </dialog>
 
     <!-- =====================================================================
@@ -441,6 +488,7 @@ body header { background:radial-gradient(ellipse at 15% 15%,#ffe0e9,transparent 
                     <i data-lucide="cloud" class="w-4 h-4"></i> 4. Sincronizar teléfonos
                 </button>
                 <button onclick="switchStudioTab('tab-romance')" id="tab-btn-tab-romance" class="studio-tab-btn px-4 py-2.5 rounded-t-xl text-stone-500 shrink-0">5. Experiencias</button>
+                <button onclick="switchStudioTab('tab-extras')" id="tab-btn-tab-extras" class="studio-tab-btn px-4 py-2.5 rounded-t-xl text-stone-500 shrink-0">6. Complementos</button>
             </div>
 
             <div class="p-5 sm:p-7 space-y-6 max-h-[75vh] overflow-y-auto">
@@ -604,6 +652,23 @@ body header { background:radial-gradient(ellipse at 15% 15%,#ffe0e9,transparent 
                     </div>
                 </div>
 
+                <div id="tab-extras" class="studio-tab-panel hidden romance-editor">
+                    <h3>Complementos de nuestra historia</h3>
+                    <p>Para música y voces, adjunta archivos en Fotos y Textos y elige su tipo.</p>
+                    <h4>Mapa de lugares especiales</h4>
+                    <div id="extra-edit-places"></div>
+                    <button type="button" class="romance-button" onclick="addExtraItem('places')">+ Agregar lugar</button>
+                    <h4>Preguntas de pareja</h4>
+                    <p>Escribe dos o más opciones. La respuesta correcta es opcional y se indica con el número de opción.</p>
+                    <div id="extra-edit-questions"></div>
+                    <button type="button" class="romance-button" onclick="addExtraItem('questions')">+ Agregar pregunta</button>
+                    <h4>Aniversario especial</h4>
+                    <label>Fecha de celebración anual <input type="date" id="extra-anniversary-date"></label>
+                    <label>Nombre de la celebración <input id="extra-anniversary-title"></label>
+                    <label>Mensaje del aniversario <textarea id="extra-anniversary-message" rows="3"></textarea></label>
+                    <p style="margin:1rem 0">Si no eliges fecha, se usará la fecha de inicio de la relación.</p>
+                    <button type="button" class="romance-button" onclick="syncEditorToState(true)">Guardar complementos</button>
+                </div>
                 <div id="tab-romance" class="studio-tab-panel hidden romance-editor">
                     <h3>Personaliza nuestras experiencias</h3>
                     <label>Fecha en que comenzó nuestra historia
@@ -654,6 +719,7 @@ body header { background:radial-gradient(ellipse at 15% 15%,#ffe0e9,transparent 
     <script src="./supabase-config.js"></script>
     <script src="./love.js"></script>
     <script src="./romance.js"></script>
+    <script src="./extras.js"></script>
     <script id="embedded-story-data" type="application/json">null</script>
 
     <!-- =====================================================================
@@ -775,6 +841,7 @@ body header { background:radial-gradient(ellipse at 15% 15%,#ffe0e9,transparent 
             } catch (error) { setCloudStatus(`No se pudo iniciar sesión: ${error.message}`, true); }
         }
         async function saveStoryToCloud(showMessage = false) {
+            if (!validateExtras()) return;
             if (!cloudConfigured()) return setCloudStatus('Primero hay que conectar Supabase.', true);
             if (!cloudSession) return setCloudStatus('Inicia sesión como editora antes de compartir cambios.', true);
             const savedData = JSON.parse(JSON.stringify(appData));
@@ -861,6 +928,7 @@ body header { background:radial-gradient(ellipse at 15% 15%,#ffe0e9,transparent 
         // RENDERIZADO DE LA PÁGINA ROMÁNTICA
         // =====================================================================
         function renderAllViews() {
+            renderExtras();
             renderRomance();
             // 1. Portada
             document.getElementById('view-hero-subtitle').textContent = appData.heroSubtitle;
@@ -1034,6 +1102,7 @@ body header { background:radial-gradient(ellipse at 15% 15%,#ffe0e9,transparent 
         }
 
         function populateStudioInputs() {
+            populateExtrasEditor();
             populateRomanceEditor();
             document.getElementById('input-hero-subtitle').value = appData.heroSubtitle;
             document.getElementById('input-hero-title').value = appData.heroTitle;
@@ -1188,6 +1257,7 @@ body header { background:radial-gradient(ellipse at 15% 15%,#ffe0e9,transparent 
             const subEl = document.getElementById('input-hero-subtitle');
             if (!subEl) return;
             readRomanceEditor();
+            readExtrasEditor();
 
             appData.heroSubtitle = subEl.value;
             appData.heroTitle = document.getElementById('input-hero-title').value;
