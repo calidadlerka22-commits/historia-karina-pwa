@@ -10,6 +10,7 @@
     <meta name="apple-mobile-web-app-title" content="Para Karina">
     <meta name="mobile-web-app-capable" content="yes">
     <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="stylesheet" href="./romance.css">
     <link rel="icon" href="./icons/icon-192.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
     <title>Nuestra Historia de Amor • Para Karina ❤️</title>
@@ -220,6 +221,40 @@ body header { background:radial-gradient(ellipse at 15% 15%,#ffe0e9,transparent 
         </div>
     </header>
 
+    <div class="romance-section" id="romance-experiences">
+        <div class="romance-eyebrow">NUESTRA HISTORIA INTERACTIVA</div>
+        <h2>Un rincón para nosotros</h2>
+        <button type="button" id="romance-night-toggle" class="romance-night-toggle" aria-pressed="false" onclick="romanceNight(!document.body.classList.contains('romance-night'))">🌙 Modo noche</button>
+        <section>
+            <div class="romance-eyebrow">EL TIEMPO QUE COMPARTIMOS</div>
+            <h2>Contador de amor</h2>
+            <div id="love-clock"></div>
+        </section>
+        <section>
+            <div class="romance-eyebrow">NUESTROS CAPÍTULOS</div>
+            <h2>Línea del tiempo</h2>
+            <p class="romance-muted">Toca un recuerdo para verlo en grande.</p>
+            <ol id="love-timeline"></ol>
+        </section>
+        <section>
+            <div class="romance-eyebrow">REGALOS PARA TI</div>
+            <h2>Cartas sorpresa</h2>
+            <div id="love-surprises"></div>
+        </section>
+        <section>
+            <div class="romance-eyebrow">UN CIELO DE DEDICATORIAS</div>
+            <h2>Estrellas de amor</h2>
+            <p class="romance-muted">Elige una estrella para descubrir su mensaje.</p>
+            <div id="love-stars"></div>
+        </section>
+    </div>
+    <dialog id="romance-dialog" class="romance-dialog">
+        <div class="romance-eyebrow">PARA TI</div>
+        <h2 id="romance-note-title"></h2>
+        <p id="romance-note-text"></p>
+        <button type="button" class="romance-button" onclick="closeRomanceNote()">Cerrar carta</button>
+    </dialog>
+
     <!-- =====================================================================
          2. GALERÍA DE RECUERDOS ESTILO POLAROID
     ====================================================================== -->
@@ -405,6 +440,7 @@ body header { background:radial-gradient(ellipse at 15% 15%,#ffe0e9,transparent 
                 <button onclick="switchStudioTab('tab-cloud')" id="tab-btn-tab-cloud" class="studio-tab-btn px-4 py-2.5 rounded-t-xl text-stone-500 hover:text-burgundy flex items-center gap-1.5 shrink-0">
                     <i data-lucide="cloud" class="w-4 h-4"></i> 4. Sincronizar teléfonos
                 </button>
+                <button onclick="switchStudioTab('tab-romance')" id="tab-btn-tab-romance" class="studio-tab-btn px-4 py-2.5 rounded-t-xl text-stone-500 shrink-0">5. Experiencias</button>
             </div>
 
             <div class="p-5 sm:p-7 space-y-6 max-h-[75vh] overflow-y-auto">
@@ -568,6 +604,22 @@ body header { background:radial-gradient(ellipse at 15% 15%,#ffe0e9,transparent 
                     </div>
                 </div>
 
+                <div id="tab-romance" class="studio-tab-panel hidden romance-editor">
+                    <h3>Personaliza nuestras experiencias</h3>
+                    <label>Fecha en que comenzó nuestra historia
+                        <input type="date" id="romance-start-date">
+                    </label>
+                    <p>La línea del tiempo usa las fotos y fechas de Fotos y Textos.</p>
+                    <h4>Cartas sorpresa</h4>
+                    <p>La fecha es opcional. Sin fecha, la carta se puede abrir de inmediato.</p>
+                    <div id="romance-edit-surprises"></div>
+                    <button type="button" class="romance-button" onclick="addRomanceNote('surprises')">+ Agregar carta</button>
+                    <h4>Estrellas con dedicatorias</h4>
+                    <div id="romance-edit-stars"></div>
+                    <button type="button" class="romance-button" onclick="addRomanceNote('stars')">+ Agregar estrella</button>
+                    <p style="margin:1rem 0">Para compartir, inicia sesión en Sincronizar teléfonos y guarda los cambios.</p>
+                    <button type="button" class="romance-button" onclick="syncEditorToState(true)">Guardar experiencias</button>
+                </div>
                 <!-- PESTAÑA 4: SINCRONIZACIÓN EN LA NUBE -->
                 <div id="tab-cloud" class="studio-tab-panel hidden space-y-5">
                     <div class="rounded-2xl border border-rose-200 bg-blush/50 p-4 text-sm text-stone-700 space-y-2">
@@ -601,6 +653,7 @@ body header { background:radial-gradient(ellipse at 15% 15%,#ffe0e9,transparent 
     ====================================================================== -->
     <script src="./supabase-config.js"></script>
     <script src="./love.js"></script>
+    <script src="./romance.js"></script>
     <script id="embedded-story-data" type="application/json">null</script>
 
     <!-- =====================================================================
@@ -808,6 +861,7 @@ body header { background:radial-gradient(ellipse at 15% 15%,#ffe0e9,transparent 
         // RENDERIZADO DE LA PÁGINA ROMÁNTICA
         // =====================================================================
         function renderAllViews() {
+            renderRomance();
             // 1. Portada
             document.getElementById('view-hero-subtitle').textContent = appData.heroSubtitle;
             document.getElementById('view-hero-title').textContent = appData.heroTitle;
@@ -980,6 +1034,7 @@ body header { background:radial-gradient(ellipse at 15% 15%,#ffe0e9,transparent 
         }
 
         function populateStudioInputs() {
+            populateRomanceEditor();
             document.getElementById('input-hero-subtitle').value = appData.heroSubtitle;
             document.getElementById('input-hero-title').value = appData.heroTitle;
             document.getElementById('input-hero-date').value = appData.heroDate;
@@ -1132,6 +1187,7 @@ body header { background:radial-gradient(ellipse at 15% 15%,#ffe0e9,transparent 
         function syncEditorToState(notify) {
             const subEl = document.getElementById('input-hero-subtitle');
             if (!subEl) return;
+            readRomanceEditor();
 
             appData.heroSubtitle = subEl.value;
             appData.heroTitle = document.getElementById('input-hero-title').value;

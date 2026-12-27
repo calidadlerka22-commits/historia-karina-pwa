@@ -34,3 +34,7 @@ AVISOS
 Pulsa Activar avisos de novedades en cada teléfono y concede el permiso. La app comprueba las novedades mientras está abierta y al volver a abrirla. Los navegadores pueden suspenderla en segundo plano. Los avisos con la app cerrada requieren un servicio de notificaciones push adicional.
 
 Los recursos externos (Tailwind, Lucide, QRious y fuentes) requieren internet para cargarse por primera vez.
+
+EXPERIENCIAS ROMÁNTICAS
+En Personalizar y QR > 5. Experiencias configura la fecha del contador, las cartas sorpresa y las estrellas con dedicatorias. La línea del tiempo usa las fotos y fechas de la historia. El modo noche se guarda en cada dispositivo.
+Para compartir cambios, inicia sesión en Sincronizar teléfonos y pulsa Guardar y compartir cambios.

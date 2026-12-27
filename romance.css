@@ -1,0 +1,40 @@
+/* Nuestra Historia: experiencias adicionales */
+.romance-section{max-width:1100px;margin:0 auto;padding:clamp(2.5rem,7vw,5rem) 1.25rem;color:#492637}
+.romance-section h2,.romance-section h3,.romance-dialog h2{font-family:Georgia,serif;color:#742044}
+.romance-section h2{font-size:clamp(1.8rem,5vw,3rem);margin:.3rem 0 .7rem}
+.romance-section h3{font-size:1.3rem;margin:.4rem 0}
+.romance-section>section{margin:2rem 0;padding:clamp(1rem,3vw,2rem);border:1px solid #eac6d4;border-radius:24px;background:linear-gradient(145deg,#fffaf7,#fff0f4);box-shadow:0 12px 35px #74204410}
+.romance-eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.17em;color:#a2683f}
+.romance-muted{color:#765466;font-size:.9rem}
+#love-clock,#love-surprises,#love-stars{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center}
+.romance-unit{min-width:75px;padding:.75rem 1rem;background:#fff;border:1px solid #eac6d4;border-radius:18px;text-align:center}
+.romance-unit strong,.romance-unit span{display:block}
+.romance-unit strong{font-family:Georgia,serif;font-size:clamp(1.5rem,5vw,2.5rem);color:#742044}
+.romance-unit span{font-size:.8rem;color:#765466}
+.romance-button,.romance-night-toggle{border:0;border-radius:999px;background:#742044;color:white;padding:.7rem 1rem;font-weight:600;cursor:pointer}
+.romance-button:disabled{opacity:.65;cursor:default}
+.romance-card{flex:1 1 190px;padding:1rem;background:#fff;border:1px solid #efd4df;border-radius:18px}
+.romance-symbol{font-size:2rem}
+#love-timeline{list-style:none;padding:0;margin:1rem 0 0;border-left:2px solid #d99bb2}
+.romance-timeline-item{padding:.4rem 0 .4rem 1rem}
+.romance-timeline-button{display:flex;align-items:center;gap:1rem;background:#fff;border:1px solid #efd4df;border-radius:16px;padding:.65rem;width:100%;text-align:left;cursor:pointer;color:#492637}
+.romance-timeline-button img{width:70px;height:70px;object-fit:cover;border-radius:10px}
+.romance-timeline-text small,.romance-timeline-text strong{display:block}
+.romance-timeline-text small{color:#93603c}
+.romance-star{border:1px solid #dfb261;background:#fff5d8;color:#9a5917;width:60px;height:60px;border-radius:50%;font-size:2rem;cursor:pointer;animation:starTwinkle 3s ease-in-out infinite;animation-delay:var(--star-delay)}
+@keyframes starTwinkle{50%{transform:scale(1.08);box-shadow:0 0 16px #e9b86d99}}
+.romance-dialog{max-width:min(90vw,460px);border:1px solid #e7b4c5;border-radius:24px;padding:1.5rem;background:#fff7f3;color:#492637;box-shadow:0 20px 60px #40132555}
+.romance-dialog::backdrop{background:#31132299}
+.romance-dialog p{white-space:pre-wrap;line-height:1.6}
+.romance-edit-card{border:1px solid #ebc7d3;border-radius:14px;padding:1rem;margin:.6rem 0;background:#fff8f6}
+.romance-editor label,.romance-edit-card label{display:block;font-weight:600;font-size:.9rem;color:#63334b;margin:.5rem 0}
+.romance-editor input,.romance-editor textarea{display:block;width:100%;padding:.65rem;border:1px solid #d9b6c4;border-radius:10px;background:white;color:#39222c}
+.romance-remove{background:none;border:0;color:#a33354;text-decoration:underline;cursor:pointer}
+body.romance-night{background:#211526!important;color:#f8e7ee!important}
+body.romance-night header,body.romance-night #chat-whatsapp,body.romance-night #carta-amor,body.romance-night #galeria-recuerdos,body.romance-night #media-memories{background:radial-gradient(ellipse at top,#46223e,#211526 75%)!important;color:#f8e7ee!important}
+body.romance-night .romance-section>section{background:linear-gradient(145deg,#422239,#29182d);border-color:#70465c;color:#f8e7ee}
+body.romance-night .romance-section h2,body.romance-night .romance-section h3,body.romance-night header .text-burgundy,body.romance-night #galeria-recuerdos h2,body.romance-night #chat-whatsapp h2,body.romance-night #carta-amor h2,body.romance-night #media-memories h2{color:#ffd1e3!important}
+body.romance-night .romance-muted,body.romance-night header #view-hero-intro,body.romance-night #galeria-recuerdos>div>p,body.romance-night #chat-whatsapp>div>div>p,body.romance-night #media-memories>p{color:#f4dce6!important}
+body.romance-night .romance-card,body.romance-night .romance-unit,body.romance-night .romance-timeline-button{background:#fdf1f4;color:#492637}
+@media(prefers-reduced-motion:reduce){.romance-star{animation:none!important}}
+

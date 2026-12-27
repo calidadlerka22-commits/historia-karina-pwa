@@ -1,6 +1,6 @@
-const CACHE_NAME = 'historia-karina-v8';
+const CACHE_NAME = 'historia-karina-v10';
 const NETWORK_TIMEOUT_MS = 5000;
-const CORE = ['./', './index.html', './manifest.webmanifest', './supabase-config.js', './love.js', './apple-touch-icon.png', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-192.svg', './icons/icon-512.svg'];
+const CORE = ['./', './index.html', './manifest.webmanifest', './supabase-config.js', './love.js', './romance.js', './romance.css', './apple-touch-icon.png', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-192.svg', './icons/icon-512.svg'];
 async function fetchWithTimeout(request) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), NETWORK_TIMEOUT_MS);
