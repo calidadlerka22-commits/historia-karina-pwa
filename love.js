@@ -1,7 +1,7 @@
 /* Recuerdos multimedia, avisos y efectos de la historia */
 let loveRecorder, loveStream, loveTimer;
 const MEDIA_FILE_LIMIT = 5 * 1024 * 1024;
-const MEDIA_TOTAL_LIMIT = 12 * 1024 * 1024;
+const MEDIA_TOTAL_LIMIT = 25 * 1024 * 1024;
 function lovePref(key, value) {
   try {
     if (value !== undefined) localStorage.setItem(key, value);
@@ -62,7 +62,7 @@ async function addMediaFiles(files) {
   for (const file of Array.from(files || [])) {
     const total = appData.attachments.reduce((sum, item) => sum + (item.size || 0), 0);
     if (file.size > MEDIA_FILE_LIMIT || total + file.size > MEDIA_TOTAL_LIMIT) {
-      mediaStatus('El archivo supera el límite de 5 MB o el total de 12 MB.');
+      mediaStatus('El archivo supera el límite de 5 MB o el total de 25 MB.');
       continue;
     }
     const data = await new Promise((resolve, reject) => {
