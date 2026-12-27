@@ -26,4 +26,11 @@ PARA EDITAR Y COMPARTIR CAMBIOS
 4. Guarda y comparte los cambios. Los demás teléfonos verán la historia actualizada automáticamente.
 
 Para autorizar a otra persona, crea su usuario en Authentication > Users y agrega su UID a public.karina_editors. Crear el usuario por sí solo no concede permiso de edición. Los lectores no necesitan iniciar sesión.
+RECUERDOS MULTIMEDIA
+En Personalizar y QR > Fotos y textos puedes adjuntar archivos o grabar una voz de hasta 60 segundos. Inicia sesión en Sincronizar teléfonos y pulsa Guardar y compartir cambios.
+El límite de esta versión es 5 MB por archivo y 12 MB en total. La reproducción depende de los formatos y códecs del navegador. Los archivos que no se reproduzcan se pueden descargar.
+
+AVISOS
+Pulsa Activar avisos de novedades en cada teléfono y concede el permiso. La app comprueba las novedades mientras está abierta y al volver a abrirla. Los navegadores pueden suspenderla en segundo plano. Los avisos con la app cerrada requieren un servicio de notificaciones push adicional.
+
 Los recursos externos (Tailwind, Lucide, QRious y fuentes) requieren internet para cargarse por primera vez.

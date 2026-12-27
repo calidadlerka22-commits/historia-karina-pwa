@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#7A2E3A">
+    <meta name="theme-color" content="#742044">
     <meta name="description" content="Nuestra historia de amor para Karina">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -51,6 +51,23 @@
     <script async src="https://unpkg.com/lucide@latest" onload="window.lucide?.createIcons?.()"></script>
 
     <style>
+:root { --wine:#742044; --rose:#c65e80; --cream:#fff6f0; --gold:#ae7841; }
+body { background:var(--cream) !important; }
+body .text-burgundy { color:var(--wine) !important; }
+body .bg-burgundy { background-color:var(--wine) !important; }
+body .text-softGold { color:var(--gold) !important; }
+body .from-burgundy { --tw-gradient-from:#742044 !important; }
+body .to-dustyRose { --tw-gradient-to:#cf7492 !important; }
+body header { background:radial-gradient(ellipse at 15% 15%,#ffe0e9,transparent 52%),radial-gradient(ellipse at 90% 70%,#ffe6ce,transparent 48%),#fff6f0 !important; }
+.love-rain { position:fixed; top:-45px; z-index:9998; pointer-events:none; animation:loveRain linear forwards; }
+@keyframes loveRain { to { transform:translate3d(var(--drift),110vh,0) rotate(300deg); opacity:.15; } }
+.memory-media { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)); gap:1rem; }
+.memory-media article { background:white; border:1px solid #f2cbd7; border-radius:20px; padding:1rem; box-shadow:0 8px 24px #74204415; }
+.memory-media video,.memory-media audio { width:100%; max-height:420px; }
+.love-action { background:var(--wine); color:white; border:0; border-radius:14px; padding:.75rem 1rem; font-weight:600; cursor:pointer; }
+.love-panel { border:1px solid #efcbd5; border-radius:18px; padding:1rem; background:#fff9f7; }
+.love-panel input { max-width:100%; }
+@media (prefers-reduced-motion: reduce) { .love-rain { display:none; } }
         *, *::before, *::after { box-sizing: border-box; }
         html, body { margin: 0; }
         .hidden { display: none !important; }
@@ -342,7 +359,16 @@
         </div>
     </section>
 
-    <footer class="py-10 text-center text-xs text-stone-400 border-t border-rose-100/70 select-none">
+<section id="media-memories" class="reveal-block" style="max-width:960px;margin:auto;padding:3rem 1.25rem;text-align:center">
+<p style="color:#ae7841;font-weight:700;letter-spacing:.16em">CAPÍTULO IV</p>
+<h2 class="font-editorial text-burgundy" style="font-size:clamp(2rem,5vw,3rem);margin:.5rem 0">Nuestra colección de amor</h2>
+<p style="margin-bottom:1.5rem">Videos, canciones y voces que guardan nuestra historia.</p>
+<div id="media-gallery" class="memory-media"></div>
+<div style="margin-top:1.5rem;display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap">
+<button class="love-action" onclick="enableLoveNotifications()">Activar avisos de novedades</button>
+<button class="love-action" onclick="rainOfLove()">💖 Lluvia de corazones</button></div>
+<p id="notification-status" role="status" style="font-size:.85rem;margin-top:.75rem"></p></section>
+<footer class="py-10 text-center text-xs text-stone-400 border-t border-rose-100/70 select-none">
         <p>Hecho con todo mi amor para Karina <span id="secret-footer-heart" onclick="handleSecretHeartTap()" title="Toca 5 veces para editar" class="cursor-pointer inline-block px-1">❤️</span></p>
     </footer>
 
@@ -422,8 +448,14 @@
                         <div id="editor-photos-list" class="space-y-4"></div>
                     </div>
 
-                    <div class="border-t border-stone-200 pt-4 space-y-3">
-                        <div>
+<div class="love-panel space-y-3"><h4 style="font-weight:700;color:#742044">Videos, canciones y audios</h4>
+<p style="font-size:.85rem">Adjunta recuerdos y guarda los cambios para compartirlos. Hasta 5 MB por archivo y 12 MB en total.</p>
+<input id="media-input" type="file" multiple onchange="addMediaFiles(this.files);this.value=String()">
+<div style="display:flex;gap:.5rem;flex-wrap:wrap">
+<button type="button" class="love-action" id="record-start" onclick="startLoveRecording()">🎙 Grabar audio</button>
+<button type="button" class="love-action hidden" id="record-stop" onclick="stopLoveRecording()">Detener grabación</button></div>
+<p id="media-status" role="status" style="font-size:.85rem"></p><div id="media-editor-list"></div></div>
+<div class="border-t border-stone-200 pt-4 space-y-3"><div>
                             <label class="block text-xs font-bold text-stone-600 mb-1">Texto de la Carta de Amor</label>
                             <textarea id="input-letter-body" rows="4" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm"></textarea>
                         </div>
@@ -553,7 +585,7 @@
                     </div>
                     <div id="cloud-editor-controls" class="hidden space-y-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
                         <p id="cloud-user-label" class="text-sm text-emerald-900"></p>
-                        <button onclick="saveStoryToCloud(true)" class="w-full px-5 py-3 rounded-xl bg-emerald-700 text-white font-semibold">Guardar y compartir cambios</button>
+                        <button onclick="syncEditorToState(false);saveStoryToCloud(true)" class="w-full px-5 py-3 rounded-xl bg-emerald-700 text-white font-semibold">Guardar y compartir cambios</button>
                         <button onclick="logoutCloudEditor()" class="w-full px-5 py-2.5 rounded-xl bg-white border border-emerald-300 text-emerald-900 font-semibold">Cerrar sesión de edición</button>
                     </div>
                     <p id="cloud-status" role="status" aria-live="polite" class="text-sm text-stone-600"></p>
@@ -568,6 +600,7 @@
          Cuando es null -> Modo Edición. Cuando tiene JSON -> Modo Regalo Público.
     ====================================================================== -->
     <script src="./supabase-config.js"></script>
+    <script src="./love.js"></script>
     <script id="embedded-story-data" type="application/json">null</script>
 
     <!-- =====================================================================
@@ -617,6 +650,7 @@
         let cloudTimer = null;
         let cloudSnapshot = '';
         let cloudSaveTimer = null;
+        let cloudPulling = false;
         const cloudConfig = window.KARINA_CLOUD_CONFIG || {};
 
         function cloudConfigured() {
@@ -635,7 +669,13 @@
                 if (note) note.textContent = 'Falta conectar Supabase. Consulta el archivo CONFIGURAR-SINCRONIZACION.txt del paquete.';
                 return;
             }
+            if (cloudPulling) return;
+            cloudPulling = true;
             try {
+                const versionResponse = await fetch(cloudConfig.url.replace(/\/$/,"") + "/rest/v1/karina_story?id=eq.1&select=updated_at", { headers:cloudHeaders(), cache:"no-store" });
+                if (!versionResponse.ok) throw new Error("Lectura nube " + versionResponse.status);
+                const versions = await versionResponse.json();
+                if (!initial && versions[0]?.updated_at && new Date(versions[0].updated_at).toISOString() === lovePref("karina-seen-version")) return;
                 const response = await fetch(`${cloudConfig.url.replace(/\/$/, '')}/rest/v1/karina_story?id=eq.1&select=data,updated_at`, { headers: cloudHeaders(), cache: 'no-store' });
                 if (!response.ok) throw new Error(`Lectura nube (${response.status})`);
                 const rows = await response.json();
@@ -643,9 +683,14 @@
                     setCloudStatus('La nube está conectada; inicia sesión y guarda la primera versión compartida.');
                     return;
                 }
+                const editorOpen = !document.getElementById('studio-modal')?.classList.contains('hidden');
+                if (editorOpen && !initial) return;
+                const version = rows[0].updated_at ? new Date(rows[0].updated_at).toISOString() : "";
+                const seen = lovePref("karina-seen-version");
+                if (version && seen && version !== seen) announceLoveUpdate();
+                if (version) lovePref("karina-seen-version", version);
                 const nextSnapshot = JSON.stringify(rows[0].data);
                 cloudSnapshot = nextSnapshot;
-                const editorOpen = !document.getElementById('studio-modal')?.classList.contains('hidden');
                 if (nextSnapshot !== JSON.stringify(appData) && (!editorOpen || initial)) {
                     appData = { ...DEFAULT_APP_DATA, ...rows[0].data };
                     isEmbeddedPublishedMode = true;
@@ -656,7 +701,7 @@
                 if (!cloudSession) setCloudStatus('Conectado a la nube. Las actualizaciones aparecen automáticamente en este teléfono.');
             } catch (error) {
                 setCloudStatus(`No se pudo leer la nube: ${error.message}`, true);
-            }
+            } finally { cloudPulling = false; }
         }
         async function loginCloudEditor() {
             if (!cloudConfigured()) return setCloudStatus('La configuración de Supabase aún no está instalada.', true);
@@ -680,10 +725,12 @@
             if (!cloudConfigured()) return setCloudStatus('Primero hay que conectar Supabase.', true);
             if (!cloudSession) return setCloudStatus('Inicia sesión como editora antes de compartir cambios.', true);
             const savedData = JSON.parse(JSON.stringify(appData));
+            const updatedAt = new Date().toISOString();
             try {
-                const response = await fetch(`${cloudConfig.url.replace(/\/$/, '')}/rest/v1/karina_story?on_conflict=id`, { method: 'POST', headers: cloudHeaders(true, { Prefer: 'resolution=merge-duplicates,return=minimal' }), body: JSON.stringify({ id: 1, owner: cloudSession.user.id, data: savedData, updated_at: new Date().toISOString() }) });
+                const response = await fetch(`${cloudConfig.url.replace(/\/$/, '')}/rest/v1/karina_story?on_conflict=id`, { method: 'POST', headers: cloudHeaders(true, { Prefer: 'resolution=merge-duplicates,return=minimal' }), body: JSON.stringify({ id: 1, owner: cloudSession.user.id, data: savedData, updated_at: updatedAt }) });
                 if (!response.ok) throw new Error(await response.text() || `Guardado (${response.status})`);
                 cloudSnapshot = JSON.stringify(savedData);
+                lovePref("karina-seen-version", updatedAt);
                 setCloudStatus('Cambios compartidos. Los demás teléfonos los verán en unos segundos.');
                 if (showMessage) showToast('Cambios sincronizados con todos los teléfonos ❤️');
             } catch (error) { setCloudStatus(`No se pudieron guardar los cambios: ${error.message}`, true); }
@@ -740,10 +787,7 @@
                 try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); }
                 catch (e) { console.warn("Almacenamiento local lleno; los datos siguen activos en memoria para exportar."); }
             }
-            if (cloudSession) {
-                clearTimeout(cloudSaveTimer);
-                cloudSaveTimer = setTimeout(() => saveStoryToCloud(false), 900);
-            }
+
         }
 
         // Acceso oculto al editor en modo publicado (5 toques rápidos en el corazón del footer)
@@ -830,6 +874,7 @@
             document.getElementById('view-letter-body').textContent = appData.letterBody;
             document.getElementById('view-letter-sign').textContent = appData.letterSign;
 
+            renderMedia();
             window.lucide?.createIcons?.();
         }
 
@@ -911,6 +956,7 @@
         }
 
         function closeStudioModal() {
+            stopLoveRecording();
             syncEditorToState(false);
             document.getElementById('studio-modal').classList.add('hidden');
         }
@@ -1120,9 +1166,9 @@
 
             persistToLocalStorage();
             renderAllViews();
-            if (cloudSession) saveStoryToCloud(false);
+            if (cloudSession && notify) saveStoryToCloud(true);
             if (notify) {
-                showToast(cloudSession ? "Cambios guardados y enviados a la nube ❤️" : "¡Cambios guardados en este teléfono!");
+                if (!cloudSession) showToast("Borrador guardado en este teléfono. Inicia sesión para compartirlo.");
             }
         }
 
@@ -1324,11 +1370,16 @@
             loadInitialState();
             renderAllViews();
             initAmbientPetals();
+            setTimeout(rainOfLove, 1800);
             setupScrollReveal();
             window.lucide?.createIcons?.();
             if (cloudConfigured()) {
                 pullCloudStory(true);
-                cloudTimer = setInterval(() => pullCloudStory(false), 6000);
+                cloudTimer = setInterval(() => pullCloudStory(false), 15000);
+                document.addEventListener('visibilitychange', () => {
+                    if (!document.hidden) pullCloudStory(false);
+                });
+                window.addEventListener('online', () => pullCloudStory(false));
             }
             if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
                 navigator.serviceWorker.register('./sw.js').catch(err => console.warn('No se pudo activar el modo sin conexión:', err));

@@ -1,6 +1,6 @@
-const CACHE_NAME = 'historia-karina-v6';
+const CACHE_NAME = 'historia-karina-v7';
 const NETWORK_TIMEOUT_MS = 5000;
-const CORE = ['./', './index.html', './manifest.webmanifest', './supabase-config.js', './apple-touch-icon.png', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-192.svg', './icons/icon-512.svg'];
+const CORE = ['./', './index.html', './manifest.webmanifest', './supabase-config.js', './love.js', './apple-touch-icon.png', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-192.svg', './icons/icon-512.svg'];
 async function fetchWithTimeout(request) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), NETWORK_TIMEOUT_MS);
@@ -40,4 +40,12 @@ self.addEventListener('fetch', event => {
       return cached || (request.mode === 'navigate' ? caches.match('./index.html') : Response.error());
     }
   })());
+});
+
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  event.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(windows => {
+    const existing = windows.find(win => win.url.startsWith(self.registration.scope));
+    return existing ? existing.focus() : clients.openWindow(self.registration.scope);
+  }));
 });
